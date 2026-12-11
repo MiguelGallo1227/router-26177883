@@ -37,8 +37,14 @@ Abra o endereço mostrado no terminal (normalmente http://localhost:5173).
 | `/` | Home |
 | `/alunos/novo` | Cadastro |
 | `/alunos` | Visualização |
+| `/alunos/:id` | Detalhes do aluno (O2) |
+| `/alunos/:id/editar` | Edição do aluno (O4) |
 | `*` | Página não encontrada |
 
 ## Opcionais feitos
 
-Nenhum.
+- O2 — Página de detalhes (`/alunos/:id`, com `useParams` e `find`)
+- O3 — Remover (função `removerRegistro` no App, com `filter`)
+- O4 — Editar (`/alunos/:id/editar`, reaproveitando o formulário, com `map`)
+- O5 — Busca pelo nome enquanto digita
+- O6 — Persistência no `localStorage` com `useEffect`

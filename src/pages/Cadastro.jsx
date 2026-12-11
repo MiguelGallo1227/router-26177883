@@ -6,11 +6,17 @@ const PLANOS = ['Mensal', 'Trimestral', 'Anual']
 const LIMITE_NOME = 30 // Regra B = 8: nome com no máximo 30 caracteres
 
 // Props: adicionarRegistro é a função criada no App (não o setState direto).
-export default function Cadastro({ adicionarRegistro }) {
+// No modo edição (O4) a página Editar também manda "registro" e "editarRegistro".
+export default function Cadastro({ adicionarRegistro, editarRegistro, registro }) {
   const navigate = useNavigate()
+  const editando = Boolean(registro)
 
-  // Formulário controlado: cada campo é guardado neste estado local.
-  const [form, setForm] = useState({ nome: '', peso: '', plano: 'Mensal', telefone: '' })
+  // Formulário controlado: no modo edição já começa preenchido com o aluno.
+  const [form, setForm] = useState(
+    editando
+      ? { nome: registro.nome, peso: String(registro.peso), plano: registro.plano, telefone: registro.telefone }
+      : { nome: '', peso: '', plano: 'Mensal', telefone: '' }
+  )
   const [erros, setErros] = useState({})
 
   // Atualiza apenas o campo que mudou, mantendo os outros (spread).
@@ -36,14 +42,18 @@ export default function Cadastro({ adicionarRegistro }) {
     setErros(e2)
     if (Object.keys(e2).length > 0) return // há erro: não salva
 
-    // id gerado por Date.now(); a função do App faz a atualização imutável
-    adicionarRegistro({
-      id: Date.now(),
+    const dados = {
       nome: form.nome.trim(),
       peso: Number(form.peso),
       plano: form.plano,
       telefone: form.telefone.trim(),
-    })
+    }
+
+    if (editando) {
+      editarRegistro(registro.id, dados) // O4: atualiza o aluno existente
+    } else {
+      adicionarRegistro({ id: Date.now(), ...dados }) // id gerado por Date.now()
+    }
     navigate('/alunos') // vai para a visualização após salvar
   }
 
@@ -53,7 +63,11 @@ export default function Cadastro({ adicionarRegistro }) {
 
   return (
     <section className="pagina-form">
-      <Banner titulo="Cadastrar aluno" texto="Preencha os dados da matrícula." ilustracao="halter" />
+      <Banner
+        titulo={editando ? 'Editar aluno' : 'Cadastrar aluno'}
+        texto={editando ? 'Altere os dados e salve.' : 'Preencha os dados da matrícula.'}
+        ilustracao="halter"
+      />
 
       <form onSubmit={salvar} noValidate className="form">
         <div className="campo largo">
@@ -90,7 +104,9 @@ export default function Cadastro({ adicionarRegistro }) {
         </div>
 
         <div className="campo largo">
-          <button type="submit" className="botao botao-grande">Salvar aluno</button>
+          <button type="submit" className="botao botao-grande">
+            {editando ? 'Salvar alterações' : 'Salvar aluno'}
+          </button>
         </div>
       </form>
     </section>
