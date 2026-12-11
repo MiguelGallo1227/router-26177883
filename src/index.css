@@ -1,0 +1,131 @@
+/* Cor principal calculada pelo RA 26177883: 883 mod 360 = 163 -> hsl(163, 60%, 35%) */
+:root {
+  --cor-principal: hsl(163, 60%, 35%);   /* identidade do RA: marca, status e rodapé */
+  --cor-destaque: hsl(355, 82%, 50%);    /* vermelho do estilo visual */
+  --cor-destaque-escura: hsl(355, 80%, 28%);
+  --cor-fundo: #0a0a0a;
+  --cor-superficie: #141414;
+  --cor-superficie-2: #1d1d1d;
+  --cor-borda: #2a2a2a;
+  --cor-texto: #f3f3f3;
+  --cor-cinza: #9b9b9b;
+  --cor-erro: #ff6b6b;
+  --fonte-titulo: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --fonte-texto: 'Barlow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--fonte-texto); font-size: 1.05rem; background: var(--cor-fundo); color: var(--cor-texto); }
+h1 { font-family: var(--fonte-titulo); font-weight: 800; font-size: 2.8rem; line-height: 1; margin: 0 0 10px; letter-spacing: .5px; }
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.conteudo { flex: 1; width: 100%; max-width: 940px; margin: 0 auto; padding: 32px 20px 60px; }
+code { background: var(--cor-superficie-2); color: var(--cor-destaque); padding: 2px 8px; border-radius: 4px; font-size: .95em; }
+.ilustracao { width: 100%; height: auto; display: block; }
+
+/* Foto da academia (opcional): coloque em public/academia.jpg e ela aparece
+   atrás do hero e dos banners. Sem o arquivo, fica só o fundo escuro. */
+.hero, .banner {
+  background:
+    linear-gradient(100deg, rgba(8, 8, 8, .95) 35%, rgba(8, 8, 8, .65)),
+    url('/academia.jpg') center / cover,
+    repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 2px, transparent 2px 18px),
+    var(--cor-superficie);
+}
+
+/* ---------- Navbar (topo, nome à esquerda, links à direita) ---------- */
+.navbar { background: #000; border-bottom: 3px solid var(--cor-destaque); position: sticky; top: 0; z-index: 10; }
+.navbar-interno { max-width: 1000px; margin: 0 auto; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.marca { display: flex; align-items: center; gap: 16px; font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.6rem; letter-spacing: .5px; }
+.marca-icone { width: 28px; height: 9px; background: var(--cor-principal); border-radius: 2px; position: relative; margin-left: 5px; }
+.marca-icone::before, .marca-icone::after { content: ''; position: absolute; top: -6px; width: 6px; height: 21px; background: var(--cor-destaque); border-radius: 2px; }
+.marca-icone::before { left: -5px; }
+.marca-icone::after { right: -5px; }
+.navbar-links { display: flex; gap: 4px; }
+.link { color: var(--cor-cinza); text-decoration: none; padding: 8px 16px; border-radius: 6px; font-weight: 600; transition: background .15s, color .15s; }
+.link:hover { background: var(--cor-superficie-2); color: #fff; }
+.link.ativo { background: var(--cor-destaque); color: #fff; }
+.badge { display: inline-block; min-width: 24px; text-align: center; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: #000; color: #fff; font-size: .85rem; font-weight: 700; border: 1px solid var(--cor-borda); }
+
+/* ---------- Botões ---------- */
+.botao { display: inline-block; background: var(--cor-destaque); color: #fff; border: 2px solid var(--cor-destaque); text-decoration: none; padding: 11px 22px; border-radius: 6px; font: 700 1rem var(--fonte-texto); cursor: pointer; transition: background .15s, box-shadow .15s, transform .1s; }
+.botao:hover { background: hsl(355, 82%, 57%); border-color: hsl(355, 82%, 57%); box-shadow: 0 0 22px rgba(230, 30, 50, .4); }
+.botao:active { transform: translateY(1px); }
+.botao-contorno { background: transparent; border-color: #555; }
+.botao-contorno:hover { background: rgba(255,255,255,.08); border-color: #fff; box-shadow: none; }
+.botao-grande { width: 100%; padding: 14px; font-size: 1.15rem; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--cor-principal); outline-offset: 2px; }
+
+/* ---------- Home ---------- */
+.hero { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; padding: 60px 48px; border-radius: 10px; border: 1px solid var(--cor-borda); overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 63%, var(--cor-destaque-escura) 63% 66%, transparent 66% 68%, var(--cor-destaque) 68% 69%, transparent 69%); }
+.hero > * { position: relative; z-index: 1; }
+.hero h1 { font-size: 4.6rem; font-weight: 900; margin-bottom: 14px; }
+.hero p { margin: 0 0 26px; font-size: 1.15rem; color: var(--cor-cinza); max-width: 420px; }
+.hero p strong { color: #fff; }
+.hero-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-painel { background: rgba(0, 0, 0, .72); border: 1px solid var(--cor-borda); border-radius: 10px; padding: 22px 24px 18px; text-align: center; backdrop-filter: blur(3px); }
+.numero { display: block; font: italic 900 7.5rem/.95 var(--fonte-titulo); color: var(--cor-destaque); text-shadow: 0 0 40px rgba(230, 30, 50, .35); }
+.legenda { display: block; color: var(--cor-cinza); margin-bottom: 14px; }
+.hero-halter { width: 78%; margin: 0 auto; transform: rotate(-8deg); filter: drop-shadow(0 12px 14px rgba(0,0,0,.7)); }
+
+/* ---------- Banner das páginas internas ---------- */
+.banner { display: grid; grid-template-columns: 1fr 140px; gap: 20px; align-items: center; padding: 26px 34px; border-radius: 10px; border: 1px solid var(--cor-borda); border-left: 8px solid var(--cor-destaque); margin-bottom: 22px; overflow: hidden; }
+.banner h1 { font-size: 3rem; }
+.banner p { margin: 0 0 14px; color: var(--cor-cinza); }
+.banner-arte { filter: drop-shadow(0 12px 14px rgba(0,0,0,.7)); }
+
+/* ---------- Visualização (lista) ---------- */
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lista li { display: grid; grid-template-columns: 50px 1fr auto auto; gap: 16px; align-items: center; background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-left: 4px solid var(--cor-borda); border-radius: 8px; padding: 12px 18px; transition: border-color .15s, background .15s, transform .15s; }
+.lista li:hover { border-color: var(--cor-destaque); background: var(--cor-superficie-2); transform: translateX(3px); }
+.avatar { position: relative; width: 50px; height: 50px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; font: 800 1.3rem var(--fonte-titulo); border: 2px solid var(--cor-destaque); }
+.ativo-ponto { position: absolute; right: -1px; bottom: -1px; width: 13px; height: 13px; border-radius: 50%; background: var(--cor-principal); border: 2px solid var(--cor-superficie); }
+.info { display: grid; min-width: 0; }
+.nome { font-size: 1.12rem; overflow-wrap: anywhere; }
+.tel { color: var(--cor-cinza); font-size: .95rem; }
+.peso { font-weight: 700; font-variant-numeric: tabular-nums; }
+.plano { padding: 4px 14px; border-radius: 4px; font-size: .9rem; font-weight: 700; }
+.plano-mensal { border: 1px solid #555; color: #cfcfcf; }
+.plano-trimestral { border: 1px solid #fff; color: #fff; }
+.plano-anual { background: var(--cor-destaque); border: 1px solid var(--cor-destaque); color: #fff; }
+
+/* ---------- Cadastro ---------- */
+.pagina-form { max-width: 620px; margin: 0 auto; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: 10px; padding: 28px; border-top: 4px solid var(--cor-destaque); }
+.campo { display: grid; gap: 6px; align-content: start; }
+.campo.largo { grid-column: 1 / -1; }
+.rotulo { display: flex; justify-content: space-between; align-items: baseline; }
+.form label { font-weight: 600; }
+.form input, .form select { width: 100%; padding: 12px; font: 1rem var(--fonte-texto); color: #fff; background: #000; border: 1.5px solid var(--cor-borda); border-radius: 6px; }
+.form input::placeholder { color: #666; }
+.form input:hover, .form select:hover { border-color: #555; }
+.form input:focus, .form select:focus { border-color: var(--cor-destaque); }
+.form input.invalido { border-color: var(--cor-erro); background: #1f0d0d; }
+.contador { color: var(--cor-cinza); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.contador.estourou, .erro { color: var(--cor-erro); font-weight: 600; }
+.erro { font-size: .9rem; }
+
+/* ---------- 404 ---------- */
+.nao-encontrada { text-align: center; padding: 30px 0; }
+.nao-arte { width: 110px; margin: 0 auto 4px; filter: drop-shadow(0 12px 14px rgba(0,0,0,.7)); }
+.codigo-404 { display: block; font: italic 900 8rem/1 var(--fonte-titulo); color: var(--cor-destaque); text-shadow: 0 0 40px rgba(230, 30, 50, .35); }
+.nao-encontrada p { color: var(--cor-cinza); margin: 0 0 22px; }
+
+/* ---------- Rodapé ---------- */
+.rodape { text-align: center; padding: 18px; background: #000; border-top: 3px solid var(--cor-principal); color: var(--cor-cinza); font-size: .95rem; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 700px) {
+  h1 { font-size: 2.2rem; }
+  .hero { grid-template-columns: 1fr; padding: 32px 24px; }
+  .hero h1 { font-size: 3rem; }
+  .numero { font-size: 5.5rem; }
+  .banner { grid-template-columns: 1fr 80px; padding: 22px; }
+  .banner h1 { font-size: 2.2rem; }
+  .navbar-interno { justify-content: center; }
+  .form { grid-template-columns: 1fr; padding: 22px; }
+  .lista li { grid-template-columns: 50px 1fr; row-gap: 8px; }
+  .peso, .plano { grid-column: 2; justify-self: start; }
+}
